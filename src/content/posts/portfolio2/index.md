@@ -242,12 +242,16 @@ if (document.readyState === "loading") {
 So, the total rundown of this section is that I finally implemented the visitor counter! I successfully configured the API to communicate from the backend to the frontend. This is a great step forward and I'm excited for what's next.
 
 ## Reflection
+
+
+:::note[Reflection]
 I found the Javascript the toughest, Javascript is not my strong suit. I think another part that *still* frustrates me is that I haven't automated the initial item in the database yet, so I want to go back and fix that up. 
 
 For this section, I really like the mod ideas, I want to add a portion to make sure the only unique visitors will be counted as a new visitor. I also noticed that when going to different pages, that because it using the navigation bar component, the visitor counter will update too. So if you explore the website after a while, you'll have contributed 10+ views. (*Thank you, but I should really fix that!*)
 
 For the next portion of the challenge, I will move on to automated testing, afterwards I plan to add more of the mods. 
+:::
 
-:::note[News]
+:::important[News]
 I will also redo the entire challenge upon completion, because I am changing my name! So, I have to make sure that the infrastructure can be updated easily!
 :::
