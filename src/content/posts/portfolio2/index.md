@@ -241,9 +241,6 @@ if (document.readyState === "loading") {
 ## Conclusion
 So, the total rundown of this section is that I finally implemented the visitor counter! I successfully configured the API to communicate from the backend to the frontend. This is a great step forward and I'm excited for what's next.
 
-## Reflection
-
-
 :::note[Reflection]
 I found the Javascript the toughest, Javascript is not my strong suit. I think another part that *still* frustrates me is that I haven't automated the initial item in the database yet, so I want to go back and fix that up. 
 
