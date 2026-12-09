@@ -140,18 +140,63 @@ if (document.readyState === 'loading') {
 </script>}
 
 <script>
-async function fetchViewCount() {
-  try {
-    const response = await fetch("__VIEW_COUNTER_URL__");
-    const data = await response.json();
+const VIEW_COUNTER_URL = "__VIEW_COUNTER_URL__";
+const VIEW_CACHE_KEY = "viewCount";
+const RETRY_DELAYS_MS = [1000, 2000, 4000]; // throttling is per-second, so a short wait clears it
 
-    const counter = document.getElementById("view-counter");
-    if (counter) {
-      counter.textContent = `${data.views}`;
-    }
-  } catch (e) {
-    console.error("Error fetching view count:", e);
+function showViewCount(views: number | string) {
+  const counter = document.getElementById("view-counter");
+  if (counter) {
+    counter.textContent = `${views}`;
   }
+}
+
+function readCachedViews(): string | null {
+  try {
+    return localStorage.getItem(VIEW_CACHE_KEY);
+  } catch {
+    return null;
+  }
+}
+
+function cacheViews(views: number) {
+  try {
+    localStorage.setItem(VIEW_CACHE_KEY, String(views));
+  } catch {}
+}
+
+const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
+
+// The API only increments for a new visitor (once per IP per 24h) and returns the
+// current count for everyone else. A throttled (429) request never reaches the
+// Lambda, so retrying it is safe: a new visitor is still counted exactly once.
+async function fetchViewCount() {
+  const cached = readCachedViews();
+  if (cached !== null) {
+    showViewCount(cached); // show the last known count immediately, no blank or "undefined"
+  }
+
+  for (let attempt = 0; attempt <= RETRY_DELAYS_MS.length; attempt++) {
+    try {
+      const response = await fetch(VIEW_COUNTER_URL);
+      if (response.ok) {
+        const data = await response.json();
+        if (Number.isFinite(data?.views)) {
+          showViewCount(data.views);
+          cacheViews(data.views);
+          return;
+        }
+      } else if (response.status !== 429 && response.status < 500) {
+        return; // not retryable; keep the cached count on screen
+      }
+    } catch {
+      // network error: retry below
+    }
+    if (attempt < RETRY_DELAYS_MS.length) {
+      await sleep(RETRY_DELAYS_MS[attempt]);
+    }
+  }
+  // All retries used up: the cached count (if any) stays on screen, no error shown.
 }
 
 
