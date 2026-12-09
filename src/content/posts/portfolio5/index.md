@@ -19,19 +19,6 @@ My thought process was that when a user checks out my website, I don't want the 
 ## Why?
 If one day, a bad actor decides to attack my website with bots endlessly refreshing my page to, unbeknownst to me, make an AWS bill so outrageously expensive that I will have no choice but to take the portoflio down.
 
-## The Fix 
-I removed most of the original infrastructure of my original portfolio and kept the route53, certificate, cloudfront, and s3 files and edited them as needed. Only cloudfront and s3 have significant changes, while route53 and certificate have the same functionality as the original.
-
-API Gateway (HTTP API)
-throttles to a max of 5 requests per second
-and if burst 10 over limit then error 420
-
-If thats good then lambda grabs the salted encrypted source IP and the conditional put
-
-dynamodb tracked
-the total visitors on the site
-and the visitor#<hash> which expires (TTL, 24h)
-
 ## Backend Update
 `api.tf` added a `default_route_settings` to the `$default` API Gateway stage, limiting the API to 5 requests/sec with bursts of 10. The limit is shared by all callers, and the requests over it get HTTP 429. This caps Lambda and DynamoDB costs if the API if flooded.
 ```hcl
