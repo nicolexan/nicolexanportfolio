@@ -107,7 +107,7 @@ resource "aws_dynamodb_table_item" "initial_views" {
 
 `lambda.tf` adds a `random_password.ip_hash_salt` resource to encrypt visitor IPs so that the raw IPs are **never** stored. We also added the `VISITOR_WINDOW_HOURS` and `IP_SALT_HASH` environment variables to the Lambda alongside `TABLE_NAME`.
 
-``hcl
+```hcl
 resource "aws_lambda_function" "view_counter" {
   function_name = "${var.bucket_name}-view-counter"
   handler       = "view_counter.lambda_handler"
