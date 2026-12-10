@@ -1,7 +1,7 @@
 ---
 title: Cloud Resume Challenge - Visitor Count Rate Limiting
 published: 2026-12-08
-description: "How I fixed the visitor counter with rate limiting."
+description: "Describing how I fixed the visitor counter with rate limiting and salting IPs."
 image: "./archdiagram.png"
 tags: ["Project", "AWS", "Cloud Resume Challenge"]
 category: Cloud Projects
