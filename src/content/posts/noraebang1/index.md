@@ -64,7 +64,7 @@ A public landing page for sharing the project on my portfolio complete with the 
 ## To-Do
 **Web App**
 - Drag to reorder songs in a playlist.
-- A "Queue" view and a full-screen Now Playing page (like the left half of your inspiration image).
+- A "Queue" view and a full-screen Now Playing page.
 - Bulk-select songs to add to a playlist.
 - Editing a song's genre or title in the app, instead of re-tagging the file.
 - Alnum view page
