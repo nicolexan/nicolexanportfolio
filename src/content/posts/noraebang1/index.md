@@ -2,7 +2,7 @@
 title: Noraebang - Personal Music Streaming Library
 published: 2026-12-09
 description: "I had a bone to pick with Spotify and I wanted to own my music while supporting the artists directly."
-image: "landingpage.png"
+image: "architecture.png"
 tags: ["Project", "AWS", "GCP"]
 category: Cloud Projects
 draft: false
