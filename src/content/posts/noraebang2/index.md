@@ -11,7 +11,7 @@ draft: false
 > Unfortunately, this project isn't public. However, if you know me personally, I would be open to adding you as a test user! Talk to me in person if you're interested. You can check out our landing page here:  [Noraebang Landing Page](https://noraebang.nicolexan.com/)
 
 
-The exact changes are recorded in the `CHANGELOG` section of this post, but I wanted to explain exactly what I did and why I did.
+The exact changes are recorded in the `CHANGELOG` section of this post, but I wanted to explain exactly what I did and why I did it.
 
 ## Web Application
 ### The Library
@@ -30,7 +30,7 @@ And then I have some icons for customization:
 - Sign out, if you wanted to.
 
 ### Filtering
-On each page, you'll see something similar, there are genre chips to sort out the music by genre, a search bar to search for something specific, and a filter button to sort by artist, album, etc:
+On the Library and Albums pages, you'll see something similar, there are genre chips to sort out the music by genre, a search bar to search for something specific, and a filter button to sort by artist, album, etc:
 ![filter](filter.png)
 
 ### Queued and Recently Played
@@ -48,16 +48,14 @@ This is the grid view:
 ![albums in grid view](albumgrid.png)
 
 ### Playlists
-You can create and customization playlists with cover photos, descriptions, and clever titles. It also has the different views and a search. This page also allows you to drag the albums in whatever order you want.
+You can create and customize playlists with cover photos, descriptions, and clever titles. It also has the different views and a search. This page also allows you to drag the playlists in whatever order you want.
 ![playlists](playlists.png)
 
 Creating a playlist is **SO** easy. You set a title and a description and then it brings up this page where you can bulk select to add songs:
 ![create playlist page](createplay.png)
 
-![Music player](player.png)
-
 ### The Music Player
-The music player is unchanging on a majority of the pages. There's a shuffle toggle, a loop button, the queue button, a volume switch, and my favorite: the Now Playing page.
+The music player is unchanging on a majority of the pages. There's a shuffle toggle, a loop button, the queue button, a volume slider, and my favorite: the Now Playing page.
 ![Music player](player.png)
 
 ### The Now Playing Page
@@ -109,8 +107,8 @@ And I had made landscape Now Playing tab, mostly for aesthetics purposes, for th
 - Cloud tab: what's on the phone and how much space it takes, plus uploading
 
 ### Backend / infra
-- New API routes: 
-    - The API Lambda now includes the tag library, with more memory and a longer timeout
+- The API Lambda now includes the tag library, with more memory and a longer timeout
+- New API routes:
     - `PATCH /tracks/{id}` rewrites tags in S3
     - `POST /albums/art`
     - `GET/POST /recent`
@@ -119,7 +117,6 @@ And I had made landscape Now Playing tab, mostly for aesthetics purposes, for th
 ### Testing
 - Backend tests: `35 → 63`
 
-## The Process
 ## To-Do
 **Android App**
 1. Native playback: Media3 `MediaLibraryService` + ExoPlayer, controlled from the app through a small
@@ -133,7 +130,7 @@ And I had made landscape Now Playing tab, mostly for aesthetics purposes, for th
 4. Build a signed APK and install it with `adb`
 
 :::note[Reflection]
-The night before, as I was finishing the rate limiting, I had fleshed out the entire premise for what I wanted to make: a fully customizable personal music streaming library. And within 12 hours I do have a somewhat functional web application! It doesn't have everything I want just yet, but today has been fueled with motivation to get it going. Now the only caveat is that I need to find somewhere to purchase my obscure German pop music...
+The last few days have been a lot of tweaks to make everything make sense. And I'm pretty happy where it is right now! This project has been really fun and I'm excited to add more music!
 :::
 
 ::github{repo="nicolexan/noraebang"}
