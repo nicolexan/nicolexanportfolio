@@ -28,7 +28,9 @@ jobs:
       - uses: pnpm/action-setup@v4
         name: Install pnpm
         with:
-          # no version: uses packageManager from package.json (pnpm 9.14.4), matching the lockfile
+          # Same as packageManager in package.json (this step runs before checkout, so it can't
+          # read it from there). Keep the two in sync: the lockfile is installed frozen.
+          version: 9.14.4
           run_install: false
 
       - name: Install Node.js
